@@ -18,6 +18,7 @@ import {
   type ProductFormPayload,
 } from "@/lib/crochet-landing";
 import { STORE_CATEGORIES, resolveCategory } from "@/lib/categories";
+import { compressImage } from "@/lib/compress-image";
 
 type DashboardProps = {
   initialProducts: AdminProduct[];
@@ -163,7 +164,8 @@ export function AdminDashboard({ initialProducts, adminName, adminEmail }: Dashb
     });
   }
 
-  async function uploadImage(file: File) {
+  async function uploadImage(original: File) {
+    const file = await compressImage(original);
     if (!selectedProduct) {
       setMessage("Primero guarda el producto para poder subir imagenes.");
       return;

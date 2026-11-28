@@ -14,6 +14,7 @@ import {
   type ArticleFormPayload,
   type ArticleSection,
 } from "@/lib/articles";
+import { compressImage } from "@/lib/compress-image";
 
 const inputClassName =
   "w-full rounded-2xl border border-primary/20 bg-background px-4 py-3 text-sm outline-none transition focus:border-primary/50 focus:bg-white";
@@ -182,7 +183,8 @@ export function AdminArticles({ initialArticles }: { initialArticles: Article[] 
     });
   }
 
-  async function uploadCover(file: File) {
+  async function uploadCover(original: File) {
+    const file = await compressImage(original);
     const supabase = createClient();
     const {
       data: { user },
