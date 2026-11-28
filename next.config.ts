@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Serve images straight from their source instead of through Vercel's /_next/image.
+    // The Hobby plan's optimization quota ran out and every new transform answered
+    // 402 (OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED), leaving product photos blank.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
